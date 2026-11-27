@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dragoș Boncan | Machine Learning, Data Science and Software Engineering</title>
-<meta name="description" content="Computer Science graduate and Data Science M.Sc. student. I build machine learning systems and real-time 3D simulations, including the open-source 3D Eclipse Simulator.">
+<meta name="description" content="Computer Science graduate and Data Science M.Sc. student. I build machine learning systems, real-time 3D simulations and scientific Python tools, including EclipseKit.">
 <meta name="author" content="Dragoș-Eduard-Gabriel Boncan">
 <meta name="theme-color" content="#080d18">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dragoș Boncan | Machine Learning, Data Science and Software Engineering">
-<meta property="og:description" content="Computer Science graduate and Data Science MSc student building machine learning systems and real-time 3D simulations. Explore the open-source 3D Eclipse Simulator.">
+<meta property="og:description" content="Computer Science graduate and Data Science MSc student building machine learning systems and real-time 3D simulations. Explore the open-source 3D Eclipse Simulator and EclipseKit, a Python toolkit for eclipse astronomy.">
 <meta property="og:image" content="https://dragos112358.github.io/og.png">
 <meta property="og:url" content="https://dragos112358.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -189,6 +189,7 @@ footer{padding:28px 0 max(28px,env(safe-area-inset-bottom,0px));color:var(--mute
     <a class="brand" href="#top">Dragoș Boncan</a>
     <nav aria-label="Main">
       <a href="/eclipse-simulator/">Eclipse Simulator</a>
+      <a href="/eclipsekit/">EclipseKit</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#background">Background</a>
@@ -201,10 +202,11 @@ footer{padding:28px 0 max(28px,env(safe-area-inset-bottom,0px));color:var(--mute
     <div class="hero">
       <div>
         <h1>Dragoș<br>Boncan</h1>
-        <p class="lead">I build machine learning systems and real-time 3D simulations.</p>
+        <p class="lead">I build machine learning systems, scientific Python tools and real-time 3D simulations.</p>
         <p class="about">Computer Science graduate (GPA 3.83/4), now studying for an M.Sc. in Data Science at Politehnica Bucharest. I'm looking for a junior role in machine learning, data science or software engineering, full-time or part-time.</p>
         <div class="actions">
           <a class="btn primary" href="/eclipse-simulator/">Explore the 3D Eclipse Simulator ↗</a>
+          <a class="btn" href="/eclipsekit/">Explore EclipseKit ↗</a>
           <a class="btn ghost" href="cv.pdf">Download CV</a>
         </div>
         <div class="links">
@@ -395,6 +397,29 @@ footer{padding:28px 0 max(28px,env(safe-area-inset-bottom,0px));color:var(--mute
           <li>Solution paths were 48 to 87% shorter, 69% on average. A Tkinter viewer replays each solution step by step.</li>
         </ul>
         <p class="stack"><b>Built with</b> Python, Tkinter, A*, BFS, LRTA*, Simulated Annealing.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="side">
+        <h3><a href="/eclipsekit/" style="color:inherit;text-decoration:none">EclipseKit ↗</a></h3>
+        <p class="when">Scientific Python toolkit · Alpha 0.1.0a1</p>
+        <a href="/eclipsekit/">Project overview</a><br>
+        <a href="https://github.com/Dragos112358/EclipseKit">Repository on GitHub</a>
+      </div>
+      <div>
+        <p>A modular Python library for numerical solar- and lunar-eclipse astronomy. EclipseKit extracts the scientific computation layer into a reusable package, separate from the real-time Unreal/UDP application runtime.</p>
+        <ul>
+          <li>Computes local solar-eclipse circumstances and C1–C4 contacts, global shadow paths and corridors, and geocentric and local lunar-eclipse visibility.</li>
+          <li>Provides independent Besselian calculations, observation planning, lunar-limb and DEM interfaces, coordinate-frame transformations, uncertainty propagation and GIS exports.</li>
+          <li>Includes reference-validation and reproducibility tooling; its documented Alpha validation run reports 11/11 acceptance cases passed for the stated fixtures and configuration.</li>
+        </ul>
+        <p class="stack"><b>Built with</b> Python 3.10+, NumPy, Skyfield, JPL BSP/SPK ephemerides, optional Rasterio/GDAL and PyTorch. Distributed on PyPI under Apache-2.0.</p>
+        <div class="actions">
+          <a class="btn primary" href="/eclipsekit/">Project overview ↗</a>
+          <a class="btn" href="https://pypi.org/project/eclipsekit/">Install from PyPI</a>
+          <a class="btn" href="https://github.com/Dragos112358/EclipseKit">Source code on GitHub</a>
+        </div>
       </div>
     </article>
   </div>
