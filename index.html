@@ -52,14 +52,16 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
 p{margin:0 0 1em;max-width:70ch}
 
 /* Header and navigation */
-.top{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:18px 0;flex-wrap:wrap;border-bottom:1px solid var(--line);
-}
-.brand{font-family:var(--display);font-weight:750;font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap}
-.top nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-family:var(--display);font-size:.94rem}
-.top nav a{color:var(--muted);text-decoration:none}
-.top nav a:hover{color:var(--sun)}
+.top{padding:13px 0 0;border-bottom:1px solid var(--line)}
+.top-main{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:48px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.08rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.top .project-links{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;font-family:var(--display);font-size:.9rem}
+.top .project-links a{display:inline-flex;align-items:center;min-height:38px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(17,26,42,.68);color:var(--muted);text-decoration:none;white-space:nowrap}
+.top .project-links a:hover{border-color:rgba(112,224,224,.55);color:var(--sun)}
+.top .project-links .btn{background:linear-gradient(135deg,#89d6ff,#7ce5dc);border-color:transparent;color:#07111e;font-weight:800}
+.top .section-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:10px;padding:10px 0;border-top:1px solid rgba(174,196,226,.1);font-family:var(--display);font-size:.9rem}
+.top .section-links a{color:var(--muted);text-decoration:none}
+.top .section-links a:hover{color:var(--sun)}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   font-family:var(--display);font-weight:650;font-size:.96rem;
@@ -72,7 +74,7 @@ p{margin:0 0 1em;max-width:70ch}
 .btn.primary:hover{color:#07111e;background:linear-gradient(135deg,#a4e2ff,#a0f0e8)}
 .btn.ghost{color:var(--ink);background:transparent;border-color:var(--line)}
 .btn.ghost:hover{background:var(--panel, #111a2a);color:var(--sun)}
-.top .btn{padding:8px 14px;font-size:.88rem}
+.top .project-links .btn{padding:7px 15px;font-size:.88rem}
 
 /* Hero */
 .hero{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:center;padding:58px 0 72px}
@@ -162,6 +164,8 @@ figure.bars figcaption{font-family:var(--display);font-size:.92rem;color:var(--m
 footer{padding:28px 0 max(28px,env(safe-area-inset-bottom,0px));color:var(--muted);font-family:var(--display);font-size:.9rem}
 
 @media (max-width:860px){
+  .top-main{align-items:flex-start;flex-direction:column;gap:10px}
+  .top .project-links{justify-content:flex-start}
   .hero{grid-template-columns:1fr;padding-top:32px}
   .feature-grid,.two,.gallery{grid-template-columns:1fr;gap:28px}
   .pipeline{grid-template-columns:1fr;gap:32px}
@@ -174,8 +178,10 @@ footer{padding:28px 0 max(28px,env(safe-area-inset-bottom,0px));color:var(--mute
 @media (max-width:560px){
   body{font-size:1rem}
   .wrap{padding:0 18px}
-  .top{align-items:flex-start}
-  .top nav{gap:12px}
+  .top-main{align-items:flex-start;flex-direction:column;gap:10px;padding-bottom:2px}
+  .top .project-links{width:100%;justify-content:flex-start;gap:6px}
+  .top .project-links a{font-size:.82rem;padding:6px 10px}
+  .top .section-links{gap:16px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;font-size:.84rem;padding:9px 0}
   .bar{grid-template-columns:96px 1fr 48px}
   .facts li{grid-template-columns:90px 1fr}
   .actions .btn{width:100%}
@@ -186,15 +192,19 @@ footer{padding:28px 0 max(28px,env(safe-area-inset-bottom,0px));color:var(--mute
 
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="#top">Dragoș Boncan</a>
-    <nav aria-label="Main">
-      <a href="/eclipse-simulator/">Eclipse Simulator</a>
-      <a href="/eclipsekit/">EclipseKit</a>
+    <div class="top-main">
+      <a class="brand" href="#top">Dragoș Boncan</a>
+      <nav class="project-links" aria-label="Project navigation">
+        <a href="/eclipse-simulator/">🌑 3D Eclipse Simulator</a>
+        <a href="/eclipsekit/">EclipseKit · Python library</a>
+        <a class="btn" href="cv.pdf">Download CV ↗</a>
+      </nav>
+    </div>
+    <nav class="section-links" aria-label="Portfolio sections">
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#background">Background</a>
       <a href="#contact">Contact</a>
-      <a class="btn ghost" href="cv.pdf">Download CV</a>
     </nav>
   </header>
 
